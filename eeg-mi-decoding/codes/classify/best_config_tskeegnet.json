@@ -1,0 +1,67 @@
+{
+  "model": {
+    "name": "TSKEEGNet",
+    "modelArguments": {
+      "nChan": 22,
+      "nTime": 1000,
+      "nClass": 4,
+      "F1": 16,
+      "F2": 128,
+      "D": 2,
+      "dropoutP": 0.4,
+      "norm_type": "gn",
+      "num_rules": 4,
+      "fuzzy_type": 2,
+      "membership_dim": 96,
+      "membership_tau": 1.2,
+      "use_temporal_mix": true,
+      "mix_mode": "gate"
+    }
+  },
+  "training": {
+    "batchSize": 16,
+    "optimFns": "AdamW",
+    "optimFnArgs": { "weight_decay": 0.005 },
+    "lr": 0.001,
+    "lrScheduler": "CosineAnnealingWarmRestarts",
+    "lrSchedulerArgs": { "T_0": 50, "T_mult": 2, "eta_min": 1e-5 },
+    "stopCondi": { "c": { "Or": { "c1": { "MaxEpoch": { "maxEpochs": 1500, "varName": "epoch" } }, "c2": { "NoDecrease": { "numEpochs": 60, "varName": "valInacc" } } } } },
+    "centerLossEnable": false,
+    "rdropAlpha": 0.0,
+    "ttaShifts": [-12, -8, -4, 0, 4, 8, 12],
+    "domainAdvEnable": true,
+    "dannMaxLambda": 0.6,
+    "dannWarmupEpochs": 40,
+    "dannLossWeight": 0.3,
+    "cpWeight": 0.0,
+    "mmdWeight": 0.0,
+    "calibrateBN": true,
+    "calibrateMaxBatches": 16,
+    "sampler": "InterleaveWithReplacementSampler",
+    "emaEnable": false,
+    "emaDecay": 0.997,
+    "labelSmoothing": 0.0
+  },
+  "transforms": {
+    "train": ["ZScorePerSession"],
+    "val": ["ZScorePerSession"],
+    "test": ["ZScorePerSession"]
+  },
+  "evaluation": {
+    "test_accuracy": "74.65%",
+    "confusion_matrix": [[52, 10, 6, 4], [11, 57, 3, 1], [2, 1, 48, 21], [1, 0, 13, 58]]
+  },
+  "cli_overrides": {
+    "mix": "gate",
+    "lam": 0.6,
+    "warm": 40,
+    "dannW": 0.3,
+    "F2": 128,
+    "memdim": 96,
+    "tta": "-12,-8,-4,0,4,8,12",
+    "ls": 0.0,
+    "ema": 0
+  },
+  "notes": "Best so far on Sub0 HO: 73.61% with 9-channel input, mix=gate, GN, DANN(lam=0.6,warm=40,weight=0.3), BN calibration, TTA [-12,-8,-4,0,4,8,12], EMA off, Label Smoothing off."
+}
+

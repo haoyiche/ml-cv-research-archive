@@ -1,0 +1,32 @@
+# Datasets & raw spreadsheets
+data/
+*.xlsx
+*.xls
+*.csv
+*.npy
+*.npz
+
+# Trained model weights
+*.pth
+*.pt
+*.onnx
+*.ckpt
+
+# Archives, papers & bulk generated plots
+*.zip
+*.tar
+*.tar.gz
+*.pdf
+output/
+tsk_results/
+shap_plots_*/
+
+# Python & IDE
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
