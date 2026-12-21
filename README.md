@@ -37,7 +37,7 @@ mindmap
 | 子项目 | 研究方向 | 源码规模 | 核心算法 / 类名亮点 | 详细文档 |
 | :--- | :--- | :---: | :--- | :---: |
 | **[`eeg-mi-decoding/`](eeg-mi-decoding/)** | 脑电运动想象（EEG-MI）解码 | 31 `.py` + 2 份 TSK 分析报告 | `FBMSNet`, `EEGNet`, `Type1/2TSKLayer`, `SEBlock`, `TemporalMix`, `GradReverse`, `CosineHead` | [README](eeg-mi-decoding/README.md) |
-| **[`nuclide-spectrum-ml/`](nuclide-spectrum-ml/)** | 核素能谱回归与可解释性分析 | 28 `.py` + 4 张可视化 | `Conv1DRegressionModel` + `grad_cam`, `SparseAutoencoder`, `XGBRegressor` + `SHAP`, `skopt.gp_minimize`, `BayesianOptimization` | [README](nuclide-spectrum-ml/README.md) |
+| **[`nuclide-spectrum-ml/`](nuclide-spectrum-ml/)** | 石灰石能谱 5 元素含量预测（毕业论文配套） | 28 `.py` + 脱敏论文摘要 + 4 张可视化 | `Conv1DRegressionModel` + `grad_cam`, `SparseAutoencoder`, `SVR`（Ca $R^2$=0.945）, `XGBRegressor` + `SHAP`, `skopt.gp_minimize`, `BayesianOptimization` | [README](nuclide-spectrum-ml/README.md) · [论文摘要](nuclide-spectrum-ml/docs/thesis_summary.md) |
 | **[`multi-element-spectrum-dl/`](multi-element-spectrum-dl/)** | 多元素伽马/元素能谱深度学习 | 8 `.py` | `GammaSpectrumCNN`, `MultiLabelMLP`, `LSTMModel`（多标签 BCE vs 多分类 CE） | [README](multi-element-spectrum-dl/README.md) |
 | **[`multiview-lithology-classification/`](multiview-lithology-classification/)** | 多视角岩性识别与模糊宽学习 | 4 `.py` | `FBLS_pre`, `update_ema_variables`（Mean Teacher）, `TSLoss`, `construct_W` 相似度图 | [README](multiview-lithology-classification/README.md) |
 
@@ -67,8 +67,9 @@ ml-cv-research-archive/
 │   ├── codes/                             # centralRepo 核心框架 + classify 实验脚本
 │   ├── run_tsk_experiments.py / diagnose_tsk.py / check_tsk_results.py
 │   └── assets/                            # 网络结构与结果图表（3 张）
-├── nuclide-spectrum-ml/                   # 核素能谱多模型对比、优化与 SHAP/Grad-CAM
-│   ├── README.md                          # 详细流水线、28 脚本说明表与可解释性解读
+├── nuclide-spectrum-ml/                   # 石灰石能谱 5 元素预测（毕业论文配套）
+│   ├── README.md                          # 核心结果、流水线、28 脚本详表与可解释性
+│   ├── docs/thesis_summary.md             # 脱敏版毕业论文摘要与完整 Table 7 对比
 │   ├── *.py                               # 28 个预处理/建模/优化/可解释脚本
 │   └── assets/                            # 代表性优化与拟合图（4 张）
 ├── multi-element-spectrum-dl/             # 多元素能谱 1D-CNN / BP / LSTM 多标签实验
